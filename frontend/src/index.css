@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+	html {
+		@apply antialiased text-shelf-900;
+	}
+	body {
+		@apply min-h-screen bg-parchment-50 font-sans text-[15px] leading-relaxed;
+		background-image: theme(backgroundImage.grain);
+	}
+}
+
+@layer utilities {
+	.text-balance {
+		text-wrap: balance;
+	}
+}

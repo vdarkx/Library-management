@@ -1,0 +1,130 @@
+{
+	"info": {
+		"name": "Library Management API",
+		"description": "REST API for the Library Management sample application (Spring Boot + H2).",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080"
+		}
+	],
+	"item": [
+		{
+			"name": "Books",
+			"item": [
+				{
+					"name": "Add book",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Design Patterns\",\n  \"author\": \"Gang of Four\"\n}"
+						},
+						"url": "{{baseUrl}}/books"
+					}
+				},
+				{
+					"name": "Get all books",
+					"request": {
+						"method": "GET",
+						"url": "{{baseUrl}}/books"
+					}
+				},
+				{
+					"name": "Get available books",
+					"request": {
+						"method": "GET",
+						"url": "{{baseUrl}}/books/available"
+					}
+				},
+				{
+					"name": "Search by title",
+					"request": {
+						"method": "GET",
+						"url": "{{baseUrl}}/books/search/title?title=Java"
+					}
+				},
+				{
+					"name": "Search by author",
+					"request": {
+						"method": "GET",
+						"url": "{{baseUrl}}/books/search/author?author=Martin"
+					}
+				}
+			]
+		},
+		{
+			"name": "Members",
+			"item": [
+				{
+					"name": "Register member",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Carol Reader\",\n  \"email\": \"carol@example.com\"\n}"
+						},
+						"url": "{{baseUrl}}/members"
+					}
+				},
+				{
+					"name": "Get member by id",
+					"request": {
+						"method": "GET",
+						"url": "{{baseUrl}}/members/1"
+					}
+				},
+				{
+					"name": "Get books issued to member (active)",
+					"request": {
+						"method": "GET",
+						"url": "{{baseUrl}}/members/1/books"
+					}
+				}
+			]
+		},
+		{
+			"name": "Issues",
+			"item": [
+				{
+					"name": "Issue book",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"bookId\": 1,\n  \"memberId\": 1\n}"
+						},
+						"url": "{{baseUrl}}/issues/issue"
+					}
+				},
+				{
+					"name": "Return book",
+					"request": {
+						"method": "PUT",
+						"url": "{{baseUrl}}/issues/return/1"
+					}
+				}
+			]
+		}
+	]
+}
